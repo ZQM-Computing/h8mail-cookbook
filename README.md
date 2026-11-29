@@ -15,7 +15,7 @@ A **h8mail cookbook** — email breach hunting from the command line. Wave-10 to
 
 ## Repository role and status
 
-**Status:** Active, public — seeding. Pattern passes land in follow-up work from fleet-verified setups; the tables below list what is planned, not what is already written.
+**Status:** Active, public — first pattern pass landed. The offline pattern below is runnable; live-tool passes remain planned.
 
 **What this repository is:** h8mail patterns — see the table below.
 
@@ -29,33 +29,41 @@ Security practitioners who check email exposure across breach sources.
 
 ## Prerequisites
 
+None of the items below are required for the offline pattern; they apply to live-tool passes.
+
 - h8mail in the fleet tooling
 - An email address you own or are authorized to check
 - Bash or PowerShell
 
-## Patterns (planned)
+## Patterns
 
-**Nothing below exists yet.**
+One offline pattern is runnable now. It uses bundled fixture data; no credentials, network calls, or upstream binaries are required.
 
-| # | Example | What it will demonstrate |
-|---|---------|--------------------------|
-| 01 | `01-first-query` | A first breach query and how to read it |
-| 02 | `02-sources` | Configuring breach sources and API keys (keys out of repos) |
-| 03 | `03-output` | Exporting and triaging results |
+| # | Example | What it demonstrates | Status |
+|---|---------|----------------------|--------|
+| 01 | `examples/pattern.py` | Normalize an h8mail breach hit without contacting any service. | Runnable offline with bundled fixture |
+| 02+ | planned live-tool passes | Documented in the original roadmap notes | Not written |
 
 ## Repository layout
 
 ```text
 h8mail-cookbook/
-├── examples/          # pattern passes, landing in follow-up work
+├── examples/          # runnable offline pattern
+├── tests/             # stdlib unittest checks
 ├── README.md
 └── LICENSE
 ```
 
-## Roadmap
+## Verification
 
-- First pattern pass: the first two table rows
-- Second pass: the remaining rows, from fleet-verified setups
+Run from the repository root:
+
+```bash
+python examples/pattern.py
+python -m unittest discover -s tests
+```
+
+The pattern contains original MIT code only; the upstream tool keeps its own license and is not bundled here.
 
 ## Contributing
 
